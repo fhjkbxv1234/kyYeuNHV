@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kỷ yếu thanh xuân</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                #ffe4ef,
+                #fff0f6,
+                #ffd6e8
+            );
+            font-family: Arial, sans-serif;
+        }
+
+        /* Ảnh kỷ yếu */
+        img {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fff0f6;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: opacity 1.8s ease;
+            z-index: 1;
+        }
+
+        /* Chỉ hiện ảnh sau khi mở */
+        body.opened img {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Màn hình mở đầu */
+        #play-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(
+                135deg,
+                #ffe4ef,
+                #fff0f6,
+                #ffd6e8
+            );
+
+            z-index: 1000;
+        }
+
+        /* Nút mở thanh xuân */
+        #play-button {
+            padding: 18px 35px;
+            border: 2px solid #ff85b7;
+            border-radius: 50px;
+
+            background: rgba(255, 255, 255, 0.75);
+            color: #e84393;
+
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+
+            box-shadow:
+                0 0 15px #ff85b7,
+                0 0 35px rgba(255, 105, 180, 0.6);
+
+            cursor: pointer;
+            animation: buttonGlow 2s infinite alternate;
+        }
+
+        @keyframes buttonGlow {
+            from {
+                box-shadow:
+                    0 0 10px #ff85b7,
+                    0 0 20px rgba(255, 105, 180, 0.4);
+            }
+
+            to {
+                box-shadow:
+                    0 0 20px #ff4f9a,
+                    0 0 45px rgba(255, 105, 180, 0.8);
+            }
+        }
+
+        /* Cánh hoa anh đào */
+        .petal {
+            position: fixed;
+            top: -30px;
+
+            width: 15px;
+            height: 20px;
+
+            background: #ff69b4;
+            border-radius: 70% 0 70% 0;
+
+            opacity: 0.9;
+            pointer-events: none;
+
+            z-index: 10;
+
+            animation: sakuraFall linear forwards;
+        }
+
+        @keyframes sakuraFall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Điểm sáng lung linh */
+        .sparkle {
+            position: fixed;
+
+            width: 5px;
+            height: 5px;
+
+            background: #fff;
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 8px #ff69b4,
+                0 0 15px #ff85b7;
+
+            pointer-events: none;
+            z-index: 20;
+
+            animation: sparkleTwinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ảnh kỷ yếu -->
+    <img src="anhkyyeunhv.jpg" alt="Ảnh kỷ yếu">
+
+    <!-- Nhạc nền -->
+    <audio id="myAudio" loop src="abc.mp4"></audio>
+
+    <!-- Màn hình chờ mở -->
+    <div id="play-screen">
+        <button id="play-button" onclick="batNhac()">
+            Mở Thiệp ✨
+        </button>
+    </div>
+
+    <script>
+        /* Mở ảnh và phát nhạc */
+        function batNhac() {
+            const audio = document.getElementById("myAudio");
+            const screen = document.getElementById("play-screen");
+
+            audio.play().then(() => {
+                document.body.classList.add("opened");
+                screen.style.display = "none";
+            }).catch(() => {
+                /* Nếu trình duyệt không phát được nhạc,
+                   vẫn mở ảnh kỷ yếu */
+                document.body.classList.add("opened");
+                screen.style.display = "none";
+            });
+        }
+
+        /* Tạo cánh hoa anh đào */
+        function taoCanhHoa() {
+            const hoa = document.createElement("div");
+            hoa.className = "petal";
+
+            hoa.style.left = Math.random() * 100 + "vw";
+
+            const kichThuoc = Math.random() * 10 + 10;
+            hoa.style.width = kichThuoc + "px";
+            hoa.style.height = kichThuoc * 1.3 + "px";
+
+            const mauHoa = [
+                "#ff69b4",
+                "#ff4f9a",
+                "#ff85b7",
+                "#e84393",
+                "#ff1493"
+            ];
+
+            hoa.style.background =
+                mauHoa[Math.floor(Math.random() * mauHoa.length)];
+
+            hoa.style.animationDuration =
+                Math.random() * 5 + 5 + "s";
+
+            document.body.appendChild(hoa);
+
+            setTimeout(() => {
+                hoa.remove();
+            }, 11000);
+        }
+
+        /* Tạo nhiều cánh hoa rơi */
+        setInterval(taoCanhHoa, 650);
+
+        /* Tạo điểm sáng lung linh */
+        function taoDiemSang() {
+            const diem = document.createElement("div");
+            diem.className = "sparkle";
+            diem.style.left = Math.random() * 100 + "vw";
+            diem.style.top = Math.random() * 100 + "vh";
+
+            diem.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            document.body.appendChild(diem);
+
+            setTimeout(() => {
+                diem.remove();
+            }, 4000);
+        }
+
+        setInterval(taoDiemSang, 300);
+    </script>
+
+</body>
+</html>
